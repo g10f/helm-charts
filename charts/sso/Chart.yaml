@@ -6,6 +6,6 @@ maintainers:
     email: mail@gunnar-scherf.de
     url: https://gunnar-scherf.de
 type: application
-version: 1.5.2
+version: 1.5.3
 appVersion: 5.2.3
 icon: https://sso.g10f.de/apple-touch-icon.png

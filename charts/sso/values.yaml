@@ -81,6 +81,10 @@ fullnameOverride: ""
 livenessProbe:
   timeoutSeconds: 1
 
+readinessProbe:
+  # /healthz/ for sso >= 5.7.5 (HealthzMiddleware, answers without the database), / for older images
+  path: /
+
 serviceAccount:
   # Specifies whether a service account should be created
   create: true

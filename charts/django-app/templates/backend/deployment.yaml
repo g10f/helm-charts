@@ -53,8 +53,9 @@ spec:
               protocol: TCP
           # Liveness only checks that gunicorn accepts connections. With an HTTP probe on /, which queries the
           # database, every pod failed it when CloudNativePG switched the primary and was restarted, although a
-          # database outage is not fixed by restarting the app. Readiness stays on /: a new pod gets traffic only
-          # once a worker has loaded the app and can reach the database.
+          # database outage is not fixed by restarting the app. Readiness: a new pod gets traffic only once a worker
+          # has loaded the app. readinessProbe.path is / by default (queries the database); set it to /healthz/ for
+          # an app that has the HealthzMiddleware, which answers without the database.
           livenessProbe:
             timeoutSeconds: {{ .Values.livenessProbe.timeoutSeconds }}
             tcpSocket:
@@ -62,7 +63,7 @@ spec:
           readinessProbe:
             timeoutSeconds: {{ .Values.readinessProbe.timeoutSeconds }}
             httpGet:
-              path: /
+              path: {{ .Values.readinessProbe.path | default "/" }}
               port: http
               httpHeaders:
                 - name: Host

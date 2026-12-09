@@ -21,6 +21,8 @@ livenessProbe:
   timeoutSeconds: 2
 readinessProbe:
   timeoutSeconds: 2
+  # /healthz/ for an app with the HealthzMiddleware (answers without the database), / otherwise
+  path: /
 
 media:
   enabled: false
