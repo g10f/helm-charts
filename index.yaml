@@ -318,6 +318,21 @@ entries:
   sso:
   - apiVersion: v2
     appVersion: 5.2.3
+    created: "2026-12-09T14:15:27.305938628Z"
+    description: G10F Single Sign-On
+    digest: 50f689d99f0696134295a4781b2c80062d6159c5be5a7dd56cb26f3ba2562a86
+    icon: https://sso.g10f.de/apple-touch-icon.png
+    maintainers:
+    - email: mail@gunnar-scherf.de
+      name: Gunnar Scherf
+      url: https://gunnar-scherf.de
+    name: sso
+    type: application
+    urls:
+    - https://github.com/g10f/helm-charts/releases/download/sso-1.6.0/sso-1.6.0.tgz
+    version: 1.6.0
+  - apiVersion: v2
+    appVersion: 5.2.3
     created: "2026-12-09T11:43:22.197487078Z"
     description: G10F Single Sign-On
     digest: 12681b7992f13fbca1b32ac571a1887fd20e6113dac41c65e38cbe8525b48f9f
@@ -1287,4 +1302,4 @@ entries:
     urls:
     - https://github.com/g10f/helm-charts/releases/download/wiki-0.1.0/wiki-0.1.0.tgz
     version: 0.1.0
-generated: "2026-12-09T11:43:22.197900143Z"
+generated: "2026-12-09T14:15:27.306224817Z"
