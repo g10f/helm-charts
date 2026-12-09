@@ -46,16 +46,14 @@ spec:
           args:
             {{- toYaml .Values.args | nindent 12 }}
           {{- end }}
+          # Liveness only checks that gunicorn accepts connections. With an HTTP probe on /, which queries the
+          # database, every pod failed it when CloudNativePG switched the primary and was restarted, although a
+          # database outage is not fixed by restarting the app. Readiness stays on /: a new pod gets traffic only
+          # once a worker has loaded the app and can reach the database.
           livenessProbe:
             timeoutSeconds: {{ .Values.livenessProbe.timeoutSeconds }}
-            httpGet:
-              path: /
+            tcpSocket:
               port: 8000
-              httpHeaders:
-                - name: Host
-                  value: {{ .Values.domain }}
-                - name: X-FORWARDED-SSL
-                  value: 'on'
           readinessProbe:
             httpGet:
               path: /
