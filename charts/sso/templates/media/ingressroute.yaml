@@ -1,4 +1,4 @@
-{{- if .Values.media.ingressRoute.enabled -}}
+{{- if and .Values.media.enabled .Values.media.ingressRoute.enabled -}}
 {{- $fullName := include "sso.fullname" . -}}
 {{- $match := .Values.media.ingressRoute.match | default (printf "Host(`%s`) && PathPrefix(`/media`)" .Values.domain) -}}
 apiVersion: traefik.io/v1alpha1

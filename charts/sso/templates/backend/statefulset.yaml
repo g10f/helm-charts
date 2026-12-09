@@ -89,8 +89,10 @@ spec:
               containerPort: 8000
               protocol: TCP
           volumeMounts:
+            {{- if .Values.media.enabled }}
             - mountPath: /opt/g10f/sso/htdocs/media
               name: media
+            {{- end }}
             {{- if .Values.entryPoint }}
             - name: entrypoint
               mountPath: /opt/g10f/sso/apps/docker-entrypoint.sh
@@ -103,9 +105,11 @@ spec:
           resources:
             {{- toYaml .Values.resources | nindent 12 }}
       volumes:
+        {{- if .Values.media.enabled }}
         - name: media
           persistentVolumeClaim:
             claimName: {{ include "sso.fullname" . }}-media
+        {{- end }}
         {{- if .Values.entryPoint }}
         - name: entrypoint
           configMap:

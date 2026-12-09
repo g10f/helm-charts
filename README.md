@@ -97,6 +97,16 @@ memcached:
 `global.security.allowInsecureImages`, `resourcesPreset` and `networkPolicy` were only read by the Bitnami subchart
 and can be removed. The subchart's ServiceAccount, PodDisruptionBudget and NetworkPolicy are no longer rendered.
 
+## Media files in S3 with the sso chart (since 1.6.0)
+
+By default the media files live on a ReadWriteMany PVC that the backend, the messaging worker and the CronJobs mount
+and a media nginx serves under `/media`. When sso keeps them in an S3 bucket (`MEDIA_S3_BUCKET`, see the sso
+README), `media.enabled: false` drops the PVC, the mounts and the media nginx with its Service, Ingress, IngressRoute
+and HPA. A read-only proxy in front of the bucket that serves `/media` is not part of the chart.
+
+The existing PVC carries `helm.sh/resource-policy: keep`: it stays after the switch and has to be deleted by hand once
+its content is in the bucket.
+
 ## Releasing a chart
 
 1. Change the chart and raise `version` in its `Chart.yaml` (and `appVersion` when the default image changes).

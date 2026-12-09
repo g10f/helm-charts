@@ -46,15 +46,19 @@ spec:
             {{- tpl . $ | nindent 12 }}
             {{- end }}
           {{- end }}
+          {{- if .Values.media.enabled }}
           volumeMounts:
             - mountPath: /opt/g10f/sso/htdocs/media
               name: media
+          {{- end }}
           resources:
             {{- toYaml .Values.messaging.resources | nindent 12 }}
+      {{- if .Values.media.enabled }}
       volumes:
         - name: media
           persistentVolumeClaim:
             claimName: {{ include "sso.fullname" . }}-media
+      {{- end }}
       {{- with .Values.messaging.nodeSelector }}
       nodeSelector:
         {{- toYaml . | nindent 8 }}

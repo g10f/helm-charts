@@ -205,7 +205,12 @@ messaging:
     targetCPUUtilizationPercentage: 80
     # targetMemoryUtilizationPercentage: 80
 
+# Media files (user and organisation pictures, thumbnails) on a ReadWriteMany PVC, mounted into the backend, the
+# messaging worker and the CronJobs, and served by an nginx under /media. Set enabled to false when sso keeps them in
+# an S3 bucket (MEDIA_S3_BUCKET, sso after 5.7.5): then neither the PVC nor the media nginx are rendered.
+# An existing PVC is kept (helm.sh/resource-policy: keep) and has to be deleted by hand.
 media:
+  enabled: true
   image:
     repository: nginx
     pullPolicy: IfNotPresent

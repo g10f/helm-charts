@@ -37,7 +37,7 @@ spec:
   behavior:
     {{- toYaml .Values.messaging.autoscaling.behavior | nindent 4 }}
 {{- end }}
-{{- if .Values.media.autoscaling.enabled }}
+{{- if and .Values.media.enabled .Values.media.autoscaling.enabled }}
 ---
 apiVersion: autoscaling/v2
 kind: HorizontalPodAutoscaler

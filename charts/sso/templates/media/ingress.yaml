@@ -1,4 +1,4 @@
-{{- if .Values.media.ingress.enabled -}}
+{{- if and .Values.media.enabled .Values.media.ingress.enabled -}}
 {{- $fullName := include "sso.fullname" . -}}
 apiVersion: networking.k8s.io/v1
 kind: Ingress
