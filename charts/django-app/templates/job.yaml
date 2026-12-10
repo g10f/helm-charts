@@ -23,8 +23,13 @@ spec:
             {{- toYaml . | nindent 12 }}
           {{- end }}
 
+          automountServiceAccountToken: {{ $.Values.automountServiceAccountToken }}
+          securityContext:
+            {{- toYaml $.Values.podSecurityContext | nindent 12 }}
           containers:
             - name: {{ $.Chart.Name }}
+              securityContext:
+                {{- toYaml $.Values.securityContext | nindent 16 }}
               image: "{{ $.Values.image.repository }}:{{ $.Values.image.tag | default $.Chart.AppVersion }}"
               imagePullPolicy: {{ $.Values.image.pullPolicy }}
               command:

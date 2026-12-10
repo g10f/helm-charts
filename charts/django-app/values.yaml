@@ -36,6 +36,10 @@ media:
   # Existing PVC to clone from
   dataSourceName: ""
   backendMountPath: /opt/g10f/htdocs/media
+  # Port of the media server container; 8080 for an unprivileged nginx image
+  containerPort: 80
+  podSecurityContext: {}
+  securityContext: {}
   mediaMountPath: /usr/share/nginx/html/media
   replicaCount: 1
   autoscaling:
@@ -87,6 +91,9 @@ serviceAccount:
   # The name of the service account to use.
   # If not set and create is true, a name is generated using the fullname template
   name: ""
+
+# Mount the ServiceAccount token into the pods; set false unless the app calls the Kubernetes API
+automountServiceAccountToken: true
 
 podAnnotations: {}
 
