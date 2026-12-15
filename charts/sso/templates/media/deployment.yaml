@@ -21,6 +21,7 @@ spec:
       labels:
         {{- include "sso.selectorLabelsMedia" . | nindent 8 }}
     spec:
+      automountServiceAccountToken: {{ .Values.automountServiceAccountToken }}
       securityContext:
         {{- toYaml .Values.media.podSecurityContext | nindent 8 }}
       containers:

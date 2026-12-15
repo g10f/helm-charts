@@ -48,6 +48,9 @@ serviceAccount:
   # If not set and create is true, a name is generated using the fullname template
   name: ""
 
+# Mount the ServiceAccount token into the pods; set false unless the app calls the Kubernetes API
+automountServiceAccountToken: true
+
 podAnnotations: {}
 
 podSecurityContext: {}
@@ -139,6 +142,17 @@ jobs: []
 # nginx-specific behaviour (body size limits, header manipulation, etc.) can be
 # configured without relying on ingress-nginx annotations.
 nginx:
+  # Port of the nginx container; 8080 for an unprivileged nginx image. "listen" in config below must use the
+  # same port.
+  containerPort: 80
+  # securityContext of the nginx container. Its fields override podSecurityContext; the pod Security Standard
+  # "restricted" needs all of them, e.g. for an unprivileged nginx image:
+  securityContext: {}
+    # runAsUser: 101
+    # allowPrivilegeEscalation: false
+    # capabilities:
+    #   drop:
+    #   - ALL
   image:
     repository: public.ecr.aws/nginx/nginx
     tag: 1.28-alpine
