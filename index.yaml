@@ -3,6 +3,16 @@ entries:
   django-app:
   - apiVersion: v2
     appVersion: 2.4.2
+    created: "2026-12-15T21:35:13.254901042Z"
+    description: A Helm chart for Kubernetes
+    digest: 63ea28da5c798ce326136f066d9ad9476b6d64ad35dd4e6123938878040eae17
+    name: django-app
+    type: application
+    urls:
+    - https://github.com/g10f/helm-charts/releases/download/django-app-1.3.0/django-app-1.3.0.tgz
+    version: 1.3.0
+  - apiVersion: v2
+    appVersion: 2.4.2
     created: "2026-12-09T11:43:21.942437978Z"
     description: A Helm chart for Kubernetes
     digest: fe17875a6a6b1459d04c87ddb7e710a6b250af57df465eb88b49cbe9c09a519b
@@ -316,6 +326,21 @@ entries:
     - https://github.com/g10f/helm-charts/releases/download/keycloak-1.1.0/keycloak-1.1.0.tgz
     version: 1.1.0
   sso:
+  - apiVersion: v2
+    appVersion: 5.2.3
+    created: "2026-12-15T21:35:13.60166468Z"
+    description: G10F Single Sign-On
+    digest: 86624dda48f616218a2f476230f7d944f72cb5f774b43557e7fa80ff5086ec57
+    icon: https://sso.g10f.de/apple-touch-icon.png
+    maintainers:
+    - email: mail@gunnar-scherf.de
+      name: Gunnar Scherf
+      url: https://gunnar-scherf.de
+    name: sso
+    type: application
+    urls:
+    - https://github.com/g10f/helm-charts/releases/download/sso-1.7.0/sso-1.7.0.tgz
+    version: 1.7.0
   - apiVersion: v2
     appVersion: 5.2.3
     created: "2026-12-09T14:15:27.305938628Z"
@@ -1214,6 +1239,16 @@ entries:
   wiki:
   - apiVersion: v2
     appVersion: 1.16.0
+    created: "2026-12-15T21:35:13.864488272Z"
+    description: A Helm chart for Kubernetes
+    digest: abfc09a516fe5c470f247fb9fb9655eea0a269d48e60656d7442aa2d71841b86
+    name: wiki
+    type: application
+    urls:
+    - https://github.com/g10f/helm-charts/releases/download/wiki-1.2.0/wiki-1.2.0.tgz
+    version: 1.2.0
+  - apiVersion: v2
+    appVersion: 1.16.0
     created: "2026-11-19T12:27:12.609751162Z"
     description: A Helm chart for Kubernetes
     digest: 2282743a1b21ad2b8d7e34b3d96c208812b262edb7e5e9c7fc2f9080678cac6a
@@ -1302,4 +1337,4 @@ entries:
     urls:
     - https://github.com/g10f/helm-charts/releases/download/wiki-0.1.0/wiki-0.1.0.tgz
     version: 0.1.0
-generated: "2026-12-09T14:15:27.306224817Z"
+generated: "2026-12-15T21:35:13.86494776Z"
