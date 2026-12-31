@@ -8,8 +8,15 @@ metadata:
     {{- include "sso.labels" $ | nindent 4 }}
 spec:
   schedule: {{ .schedule | quote }}
+  {{- with .concurrencyPolicy }}
+  concurrencyPolicy: {{ . }}
+  {{- end }}
   jobTemplate:
     spec:
+      {{- /* hasKey, because "with" would ignore the value 0 */}}
+      {{- if hasKey . "backoffLimit" }}
+      backoffLimit: {{ .backoffLimit }}
+      {{- end }}
       template:
         metadata:
           labels:

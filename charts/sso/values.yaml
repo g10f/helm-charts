@@ -291,4 +291,7 @@ jobResources: {}
   #   cpu: 10m
   #   memory: 128Mi
 
+# Optional for each job, otherwise the defaults of Kubernetes apply:
+#   concurrencyPolicy: Forbid   does not start a run while the last one is still running (default Allow)
+#   backoffLimit: 0             does not repeat a failed run before the next schedule (default 6)
 jobs: []
